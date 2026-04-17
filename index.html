@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Lalit Properties - Real Estate in Lucknow & Barabanki</title>
+    <meta name="description" content="Lalit Properties - Best real estate deals in Lucknow and Barabanki. Residential plots, agricultural land, houses available in Sq Ft & Katha. Direct agreement options.">
+    <meta name="keywords" content="plots in lucknow, agricultural land barabanki, property in lucknow, katha measurement, real estate lucknow">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #F3F4F6;
+            color: #1F2937;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --primary: #FF9933;
+            --primary-dark: #E67E22;
+            --secondary: #1E3A8A;
+            --secondary-dark: #152C6B;
+            --hot: #EF4444;
+            --agreement: #10B981;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --bg-light: #F3F4F6;
+            --white: #FFFFFF;
+            --shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 40px -10px rgba(0,0,0,0.15);
+            --glow: 0 0 20px rgba(255,153,51,0.3);
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-light); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover { transform: scale(1.05); }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .logo-text .first { color: var(--secondary); font-size: 1.6rem; font-weight: 800; }
+        .logo-text .last { color: var(--primary); font-size: 1.6rem; font-weight: 800; }
+        .logo-tagline { font-size: 0.7rem; color: var(--text-light); letter-spacing: 1px; }
+
+        /* Desktop Navigation */
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: var(--white);
+            min-width: 200px;
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            top: 100%;
+            left: 0;
+            z-index: 1;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            color: var(--text-dark);
+        }
+        .dropdown-content a::after { display: none; }
+        .dropdown-content a:hover { background: var(--bg-light); padding-left: 2rem; }
+
+        /* Mobile Menu Button (Hamburger) */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--secondary);
+            transition: all 0.3s;
+        }
+        .mobile-menu-btn:hover {
+            color: var(--primary);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            animation: slideDown 0.3s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .mobile-nav.active {
+            display: block;
+        }
+        .mobile-nav a {
+            display: block;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            border-bottom: 1px solid #E5E7EB;
+            transition: all 0.3s;
+        }
+        .mobile-nav a:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+            padding-left: 2.5rem;
+        }
+        .mobile-dropdown {
+            border-bottom: 1px solid #E5E7EB;
+        }
+        .mobile-dropdown-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: all 0.3s;
+        }
+        .mobile-dropdown-header:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+        .mobile-dropdown-content {
+            display: none;
+            background: var(--bg-light);
+        }
+        .mobile-dropdown-content.active {
+            display: block;
+        }
+        .mobile-dropdown-content a {
+            padding-left: 3rem;
+            border-bottom: none;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header-icons i { transition: all 0.3s; }
+        .header-icons i:hover { color: var(--primary); transform: translateY(-2px); }
+
+        .contact-number {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .contact-number:hover { background: var(--primary-dark); transform: scale(1.05); }
+
+        /* Hero Section with Video Background */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(30,58,138,0.85) 0%, rgba(21,44,107,0.85) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+        .hero h1 span { color: var(--primary); text-shadow: var(--glow); }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .search-box {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 60px;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .search-box select, .search-box input {
+            padding: 1rem 1.5rem;
+            border: 1px solid #E5E7EB;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            background: var(--white);
+            min-width: 170px;
+            transition: all 0.3s;
+        }
+
+        .search-box select:focus, .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255,153,51,0.1);
+        }
+
+        .search-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .search-btn:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: var(--glow); }
+
+        .trust-badge {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        .trust-badge span { color: var(--white); font-size: 0.9rem; }
+        .trust-badge i { color: var(--primary); margin-right: 0.5rem; }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            position: relative;
+            display: inline-block;
+        }
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        .section-header h2 i { color: var(--primary); margin-right: 0.5rem; }
+        .section-header a { color: var(--primary); text-decoration: none; font-weight: 600; transition: all 0.3s; }
+        .section-header a:hover { transform: translateX(5px); }
+
+        /* Unit Converter Section */
+        .unit-converter-section {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--white);
+        }
+        .unit-converter-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .unit-converter-section h3 i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        .unit-converter-section p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        .unit-toggle-large {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .unit-btn-large {
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--white);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: transparent;
+            color: var(--white);
+            font-size: 1rem;
+        }
+        .unit-btn-large.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+            box-shadow: var(--glow);
+        }
+        .unit-btn-large:hover:not(.active) {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+        .conversion-info {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.1);
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .category-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .category-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        .category-card:hover::before { transform: scaleX(1); }
+        .category-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+        .category-card i { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; transition: transform 0.3s; }
+        .category-card:hover i { transform: scale(1.1); }
+        .category-card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .category-card p { color: var(--text-light); }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .property-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+        .property-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+        .property-image {
+            position: relative;
+            height: 230px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+            overflow: hidden;
+        }
+        .property-card:hover .property-image { transform: scale(1.05); }
+        .badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--white);
+            z-index: 1;
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .badge-hot { background: var(--hot); box-shadow: 0 0 15px rgba(239,68,68,0.5); }
+        .badge-agreement { background: var(--agreement); }
+        .badge-featured { background: var(--primary); }
+        .property-details { padding: 1.5rem; }
+        .price { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+        .size-info { font-size: 0.9rem; color: var(--text-light); margin-bottom: 0.5rem; }
+        .size-info i { color: var(--primary); width: 20px; }
+        .title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .location { color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem; }
+        .location i { color: var(--primary); width: 16px; }
+        .features { display: flex; gap: 1rem; margin-bottom: 1rem; font-size: 0.85rem; color: var(--text-light); flex-wrap: wrap; }
+        .features i { color: var(--primary); width: 14px; }
+        .btn-book {
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-book:hover { background: var(--secondary-dark); transform: translateY(-2px); }
+
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .area-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .area-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, var(--white), rgba(255,153,51,0.05));
+        }
+        .area-card h3 { font-size: 1.3rem; color: var(--secondary); margin-bottom: 1rem; }
+        .area-card h3 i { color: var(--primary); margin-right: 8px; }
+        .area-stats { display: flex; justify-content: space-between; margin-top: 1rem; }
+        .area-stats div { text-align: center; }
+        .area-stats .number { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+
+        .agreement-section {
+            background: linear-gradient(135deg, #10B98110, #1E3A8A10);
+            padding: 3rem;
+            border-radius: 24px;
+            margin-bottom: 3rem;
+            transition: all 0.3s;
+        }
+        .agreement-section:hover { transform: scale(1.01); }
+        .agreement-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .agreement-feature {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+        .agreement-feature:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .agreement-feature i { font-size: 2.5rem; color: var(--agreement); margin-bottom: 1rem; transition: transform 0.3s; }
+        .agreement-feature:hover i { transform: scale(1.1); }
+
+        .why-choose {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 24px;
+            margin-bottom: 3rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .feature-item { text-align: center; transition: all 0.3s; }
+        .feature-item:hover { transform: translateY(-5px); }
+        .feature-item i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; transition: all 0.3s; }
+        .feature-item:hover i { transform: scale(1.1) rotate(5deg); }
+
+        .footer {
+            background: var(--secondary-dark);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .footer-section h3 { margin-bottom: 1rem; color: var(--primary); }
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+        .footer-section a:hover { color: var(--primary); transform: translateX(5px); }
+        .footer-bottom { text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+        .footer-logo { font-size: 1.5rem; font-weight: 800; }
+        .footer-logo span { color: var(--primary); }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0.8rem 1rem;
+            }
+            .logo-text .first, .logo-text .last {
+                font-size: 1.2rem;
+            }
+            .logo-icon {
+                font-size: 1.5rem;
+            }
+            .logo-tagline {
+                font-size: 0.6rem;
+            }
+            
+            /* Hide desktop navigation on mobile */
+            .nav-links {
+                display: none;
+            }
+            
+            /* Show mobile menu button */
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-icons {
+                gap: 0.8rem;
+            }
+            
+            .contact-number span {
+                display: none;
+            }
+            .contact-number {
+                padding: 0.5rem;
+            }
+            
+            .search-box {
+                border-radius: 16px;
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            .section-header h2 {
+                font-size: 1.3rem;
+            }
+            
+            .trust-badge {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+            
+            .category-card h3 {
+                font-size: 1.1rem;
+            }
+            
+            .category-card p {
+                font-size: 0.8rem;
+            }
+            
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .areas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .agreement-section {
+                padding: 1.5rem;
+            }
+            
+            .agreement-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .unit-converter-section h3 {
+                font-size: 1.2rem;
+            }
+            
+            .unit-btn-large {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-home logo-icon"></i>
+            <div>
+                <div class="logo-text"><span class="first">Lalit</span> <span class="last">Properties</span></div>
+                <div class="logo-tagline">Since 2010 | Lucknow & Barabanki's Trusted Name</div>
+            </div>
+        </div>
+        
+        <!-- Desktop Navigation -->
+        <div class="nav-links">
+            <div class="dropdown">
+                <a href="#">Buy <i class="fas fa-chevron-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="#">Residential Plots</a>
+                    <a href="#">Agricultural Land</a>
+                    <a href="#">Houses & Villas</a>
+                    <a href="#">Flats & Apartments</a>
+                </div>
+            </div>
+            <a href="#">Agreement Option</a>
+            <a href="#">Current Projects</a>
+            <a href="#">Hot Selling</a>
+            <a href="#">Contact</a>
+        </div>
+        
+        <!-- Mobile Hamburger Menu Button -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="header-icons">
+            <i class="fas fa-search"></i>
+            <div class="contact-number">
+                <i class="fas fa-phone-alt"></i> 
+                <span>9956537260 / 9975447342</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile Navigation Dropdown -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-dropdown">
+            <div class="mobile-dropdown-header" onclick="toggleMobileDropdown(this)">
+                Buy <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="mobile-dropdown-content">
+                <a href="#">Residential Plots</a>
+                <a href="#">Agricultural Land</a>
+                <a href="#">Houses & Villas</a>
+                <a href="#">Flats & Apartments</a>
+            </div>
+        </div>
+        <a href="#">Agreement Option</a>
+        <a href="#">Current Projects</a>
+        <a href="#">Hot Selling</a>
+        <a href="#">Contact</a>
+    </div>
+</header>
+
+<!-- Hero Section with Real Estate Video Background -->
+<section class="hero">
+    <video class="hero-video" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1600">
+        <source src="https://player.vimeo.com/external/434045526.sd.mp4?s=8c3c5a5a6c5c5a5a6c5c5a5a6c5c5a5a6c5c5a5a&profile_id=164&oauth2_token_id=57447761" type="video/mp4">
+        <source src="https://cdn.pixabay.com/video/2021/08/18/86903-589869244_large.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1><span>Lalit Properties</span> - Your Land, Your Legacy</h1>
+        <p>Premium Residential Plots & Agricultural Land in Lucknow & Barabanki | Measure in Sq Ft or Katha</p>
+        <div class="search-box">
+            <select id="areaSelect">
+                <option>All Areas</option>
+                <option>Gomti Nagar, Lucknow</option>
+                <option>Indira Nagar, Lucknow</option>
+                <option>Aliganj, Lucknow</option>
+                <option>Sultanpur Road, Lucknow</option>
+                <option>Shaheed Path, Lucknow</option>
+                <option>Amar Shaheed Path, Lucknow</option>
+                <option>Barabanki City</option>
+                <option>Safdarganj, Barabanki</option>
+                <option>Ramsanehi Ghat, Barabanki</option>
+                <option>Zaidpur, Barabanki</option>
+            </select>
+            <select id="typeSelect">
+                <option>All Types</option>
+                <option>Residential Plot</option>
+                <option>Agricultural Land</option>
+                <option>Commercial Plot</option>
+                <option>House/Villa</option>
+            </select>
+            <select id="priceSelect">
+                <option>Budget</option>
+                <option>Under ₹20 Lakhs</option>
+                <option>₹20L - ₹50 Lakhs</option>
+                <option>₹50L - ₹1 Crore</option>
+                <option>₹1 Crore+</option>
+            </select>
+            <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="trust-badge">
+            <span><i class="fas fa-check-circle"></i> 500+ Happy Customers</span>
+            <span><i class="fas fa-check-circle"></i> 15+ Years Experience</span>
+            <span><i class="fas fa-check-circle"></i> RERA Registered</span>
+            <span><i class="fas fa-check-circle"></i> Direct Agreement Options</span>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Unit Converter Section -->
+    <div class="unit-converter-section reveal" data-aos="fade-up">
+        <h3><i class="fas fa-arrows-alt-h"></i> Choose Your Preferred Measurement Unit</h3>
+        <p>All our property sizes are available in both Square Feet and Katha</p>
+        <div class="unit-toggle-large">
+            <button class="unit-btn-large active" data-unit="sqft">📐 Square Feet (sq ft)</button>
+            <button class="unit-btn-large" data-unit="katha">🏡 Katha</button>
+        </div>
+        <div class="conversion-info">
+            <i class="fas fa-info-circle"></i> 1 Katha = 1,361 sq ft (Standard UP/Bihar measurement)
+        </div>
+    </div>
+
+    <div class="category-grid">
+        <div class="category-card reveal">
+            <i class="fas fa-map-marker-alt"></i>
+            <h3>📐 Residential Plots</h3>
+            <p>75+ Plots Available</p>
+            <small>Lucknow & Barabanki</small>
+        </div>
+        <div class="category-card reveal" data-aos-delay="100">
+            <i class="fas fa-tractor"></i>
+            <h3>🌾 Agricultural Land</h3>
+            <p>35+ Land Parcels</p>
+            <small>Barabanki Outskirts</small>
+        </div>
+        <div class="category-card reveal" data-aos-delay="200">
+            <i class="fas fa-home"></i>
+            <h3>🏠 Houses & Villas</h3>
+            <p>28+ Properties</p>
+            <small>Prime Locations</small>
+        </div>
+        <div class="category-card reveal" data-aos-delay="300">
+            <i class="fas fa-file-signature"></i>
+            <h3>📄 Agreement Option</h3>
+            <p>22+ Options</p>
+            <small>Direct Owner | No Brokerage</small>
+        </div>
+    </div>
+
+    <div class="section-header reveal">
+        <h2><i class="fas fa-fire"></i> Hot Selling Plots & Land</h2>
+        <a href="#">View All →</a>
+    </div>
+    <div class="property-grid" id="propertyGrid">
+        <div class="property-card reveal">
+            <div class="property-image" style="background-image: url('https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?w=600');">
+                <div class="badge badge-hot">🔥 Hot Deal</div>
+            </div>
+            <div class="property-details">
+                <div class="price">₹85,00,000</div>
+                <div class="size-info" data-sqft="1800" data-katha="1.32">
+                    <i class="fas fa-vector-square"></i> <span class="size-value">1,800</span> <span class="size-unit">sq ft</span>
+                    <span class="katha-suffix" style="font-size:0.8rem;"> (1.32 Katha)</span>
+                </div>
+                <div class="title">Premium Residential Plot</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Gomti Nagar Extension, Lucknow</div>
+                <div class="features">
+                    <span><i class="fas fa-road"></i> 40ft Road</span>
+                    <span><i class="fas fa-water"></i> Drainage</span>
+                    <span><i class="fas fa-bolt"></i> Electricity</span>
+                </div>
+                <button class="btn-book">Get Details</button>
+            </div>
+        </div>
+        <div class="property-card reveal">
+            <div class="property-image" style="background-image: url('https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?w=600');">
+                <div class="badge badge-hot">🔥 Limited Stock</div>
+            </div>
+            <div class="property-details">
+                <div class="price">₹42,00,000</div>
+                <div class="size-info" data-sqft="43560" data-katha="32">
+                    <i class="fas fa-vector-square"></i> <span class="size-value">43,560</span> <span class="size-unit">sq ft</span>
+                    <span class="katha-suffix" style="font-size:0.8rem;"> (32 Katha / 1 Acre)</span>
+                </div>
+                <div class="title">Agricultural Land - High Yield</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Safdarganj, Barabanki</div>
+                <div class="features">
+                    <span><i class="fas fa-tractor"></i> Fertile Soil</span>
+                    <span><i class="fas fa-water"></i> Tubewell</span>
+                    <span><i class="fas fa-road"></i> Road Access</span>
+                </div>
+                <button class="btn-book">Get Details</button>
+            </div>
+        </div>
+        <div class="property-card reveal">
+            <div class="property-image" style="background-image: url('https://images.pexels.com/photos/280229/pexels-photo-280229.jpeg?w=600');">
+                <div class="badge badge-hot">🔥 Premium Location</div>
+            </div>
+            <div class="property-details">
+                <div class="price">₹1.2 Crore</div>
+                <div class="size-info" data-sqft="3600" data-katha="2.65">
+                    <i class="fas fa-vector-square"></i> <span class="size-value">3,600</span> <span class="size-unit">sq ft</span>
+                    <span class="katha-suffix" style="font-size:0.8rem;"> (2.65 Katha)</span>
+                </div>
+                <div class="title">Corner Plot - Prime Location</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Indira Nagar, Lucknow</div>
+                <div class="features">
+                    <span><i class="fas fa-school"></i> Near School</span>
+                    <span><i class="fas fa-hospital"></i> Near Hospital</span>
+                    <span><i class="fas fa-shopping-cart"></i> Market Area</span>
+                </div>
+                <button class="btn-book">Get Details</button>
+            </div>
+        </div>
+        <div class="property-card reveal">
+            <div class="property-image" style="background-image: url('https://images.pexels.com/photos/210617/pexels-photo-210617.jpeg?w=600');">
+                <div class="badge badge-featured">⭐ Best Value</div>
+            </div>
+            <div class="property-details">
+                <div class="price">₹18,50,000</div>
+                <div class="size-info" data-sqft="1350" data-katha="0.99">
+                    <i class="fas fa-vector-square"></i> <span class="size-value">1,350</span> <span class="size-unit">sq ft</span>
+                    <span class="katha-suffix" style="font-size:0.8rem;"> (~1 Katha)</span>
+                </div>
+                <div class="title">Affordable Residential Plot</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Barabanki City, Barabanki</div>
+                <div class="features">
+                    <span><i class="fas fa-home"></i> Approved Colony</span>
+                    <span><i class="fas fa-water"></i> Water Connection</span>
+                    <span><i class="fas fa-shield-alt"></i> Legal Clear</span>
+                </div>
+                <button class="btn-book">Get Details</button>
+            </div>
+        </div>
+        <div class="property-card reveal">
+            <div class="property-image" style="background-image: url('https://images.pexels.com/photos/164558/pexels-photo-164558.jpeg?w=600');">
+                <div class="badge badge-agreement">📄 Agreement Available</div>
+            </div>
+            <div class="property-details">
+                <div class="price">₹95,00,000</div>
+                <div class="size-info" data-sqft="2400" data-katha="1.76">
+                    <i class="fas fa-vector-square"></i> <span class="size-value">2,400</span> <span class="size-unit">sq ft</span>
+                    <span class="katha-suffix" style="font-size:0.8rem;"> (1.76 Katha)</span>
+                </div>
+                <div class="title">Luxury Plot - Shaheed Path</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Shaheed Path, Lucknow</div>
+                <div class="features">
+                    <span><i class="fas fa-building"></i> High Appreciation</span>
+                    <span><i class="fas fa-chart-line"></i> Investment Zone</span>
+                </div>
+                <button class="btn-book">Get Details</button>
+            </div>
+        </div>
+        <div class="property-card reveal">
+            <div class="property-image" style="background-image: url('https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg?w=600');">
+                <div class="badge badge-featured">⭐ Farmhouse Potential</div>
+            </div>
+            <div class="property-details">
+                <div class="price">₹75,00,000</div>
+                <div class="size-info" data-sqft="87120" data-katha="64">
+                    <i class="fas fa-vector-square"></i> <span class="size-value">87,120</span> <span class="size-unit">sq ft</span>
+                    <span class="katha-suffix" style="font-size:0.8rem;"> (64 Katha / 2 Acre)</span>
+                </div>
+                <div class="title">Large Agricultural Land</div>
+                <div class="location"><i class="fas fa-map-marker-alt"></i> Ramsanehi Ghat, Barabanki</div>
+                <div class="features">
+                    <span><i class="fas fa-tree"></i> Ganga Bank</span>
+                    <span><i class="fas fa-tractor"></i> Farming Ready</span>
+                </div>
+                <button class="btn-book">Get Details</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-header reveal">
+        <h2><i class="fas fa-city"></i> Explore Properties by Area</h2>
+        <a href="#">Browse All →</a>
+    </div>
+    <div class="areas-grid">
+        <div class="area-card reveal">
+            <h3><i class="fas fa-location-dot"></i> Gomti Nagar, Lucknow</h3>
+            <div class="area-stats">
+                <div><span class="number">18</span><br>Plots</div>
+                <div><span class="number">12</span><br>Houses</div>
+                <div><span class="number">25</span><br>Flats</div>
+            </div>
+        </div>
+        <div class="area-card reveal">
+            <h3><i class="fas fa-location-dot"></i> Indira Nagar, Lucknow</h3>
+            <div class="area-stats">
+                <div><span class="number">12</span><br>Plots</div>
+                <div><span class="number">8</span><br>Houses</div>
+                <div><span class="number">18</span><br>Flats</div>
+            </div>
+        </div>
+        <div class="area-card reveal">
+            <h3><i class="fas fa-location-dot"></i> Barabanki City</h3>
+            <div class="area-stats">
+                <div><span class="number">22</span><br>Plots</div>
+                <div><span class="number">5</span><br>Houses</div>
+                <div><span class="number">8</span><br>Agricultural</div>
+            </div>
+        </div>
+        <div class="area-card reveal">
+            <h3><i class="fas fa-location-dot"></i> Sultanpur Road</h3>
+            <div class="area-stats">
+                <div><span class="number">10</span><br>Plots</div>
+                <div><span class="number">4</span><br>Houses</div>
+                <div><span class="number">12</span><br>Flats</div>
+            </div>
+        </div>
+        <div class="area-card reveal">
+            <h3><i class="fas fa-location-dot"></i> Safdarganj, Barabanki</h3>
+            <div class="area-stats">
+                <div><span class="number">15</span><br>Agricultural</div>
+                <div><span class="number">6</span><br>Plots</div>
+                <div><span class="number">3</span><br>Houses</div>
+            </div>
+        </div>
+        <div class="area-card reveal">
+            <h3><i class="fas fa-location-dot"></i> Shaheed Path</h3>
+            <div class="area-stats">
+                <div><span class="number">8</span><br>Plots</div>
+                <div><span class="number">3</span><br>Houses</div>
+                <div><span class="number">15</span><br>Flats</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="agreement-section reveal">
+        <div class="section-header">
+            <h2><i class="fas fa-file-signature"></i> Agreement Option - Direct Owner</h2>
+            <span style="background: var(--agreement); color: white; padding: 0.5rem 1rem; border-radius: 50px;">No Brokerage | Save Upto 5%</span>
+        </div>
+        <p style="text-align: center; margin-bottom: 1rem;">"Direct agreement with landowners - 100% transparent & legally documented"</p>
+        <div class="agreement-features">
+            <div class="agreement-feature">
+                <i class="fas fa-handshake"></i>
+                <h4>Rent with Future Purchase</h4>
+                <small>Pay rent now, buy later with locked price</small>
+            </div>
+            <div class="agreement-feature">
+                <i class="fas fa-chart-line"></i>
+                <h4>Part Payment Agreement</h4>
+                <small>Pay in easy installments over 12-24 months</small>
+            </div>
+            <div class="agreement-feature">
+                <i class="fas fa-gavel"></i>
+                <h4>Land Agreement</h4>
+                <small>For plots with full legal verification</small>
+            </div>
+            <div class="agreement-feature">
+                <i class="fas fa-balance-scale"></i>
+                <h4>Custom Legal Agreement</h4>
+                <small>As per buyer & seller requirements</small>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <button class="search-btn" id="agreementBtn" style="background: var(--agreement);">View 22+ Agreement Properties →</button>
+        </div>
+    </div>
+
+    <div class="why-choose reveal">
+        <div class="section-header">
+            <h2><i class="fas fa-star"></i> Why Choose Lalit Properties?</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fas fa-shield-alt"></i>
+                <h4>100% Legal Clearance</h4>
+                <p>All properties verified - RERA, Title Deed, Encumbrance</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h4>No Brokerage</h4>
+                <p>Direct owner agreement options available</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-clock"></i>
+                <h4>15+ Years Trust</h4>
+                <p>Serving Lucknow & Barabanki since 2010</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-chart-line"></i>
+                <h4>Best Price Guarantee</h4>
+                <p>Market competitive rates with high appreciation</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <div class="footer-logo">Lalit <span>Properties</span></div>
+            <p style="margin-top: 1rem;">Lucknow & Barabanki's #1 Property Portal<br>Plots | Agricultural Land | Houses | Agreement</p>
+            <p style="margin-top: 1rem;"><i class="fas fa-map-marker-alt"></i> Hazratganj, Lucknow - 226001</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="#">About Lalit Properties</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Sitemap</a>
+        </div>
+        <div class="footer-section">
+            <h3>Areas We Serve</h3>
+            <a href="#">Gomti Nagar, Lucknow</a>
+            <a href="#">Indira Nagar, Lucknow</a>
+            <a href="#">Barabanki City</a>
+            <a href="#">Safdarganj, Barabanki</a>
+            <a href="#">Sultanpur Road</a>
+            <a href="#">Shaheed Path</a>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-phone"></i> 9956537260</p>
+            <p><i class="fas fa-phone"></i> 9975447342</p>
+            <p><i class="fas fa-envelope"></i> info@lalitproperties.com</p>
+            <p><i class="fab fa-whatsapp"></i> WhatsApp: 9956537260</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Lalit Properties. All rights reserved. | RERA Registered: UPRERA-2026-001234 | 1 Katha = 1,361 sq ft</p>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true, offset: 100 });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    let menuOpen = false;
+
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('active');
+        menuOpen = !menuOpen;
+        // Change icon between bars and times
+        const icon = mobileMenuBtn.querySelector('i');
+        if (menuOpen) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+        } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (event) => {
+        if (menuOpen && !mobileNav.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+            mobileNav.classList.remove('active');
+            menuOpen = false;
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+    });
+
+    // Mobile Dropdown Toggle
+    window.toggleMobileDropdown = function(element) {
+        const content = element.nextElementSibling;
+        const icon = element.querySelector('i');
+        content.classList.toggle('active');
+        if (content.classList.contains('active')) {
+            icon.classList.remove('fa-chevron-down');
+            icon.classList.add('fa-chevron-up');
+        } else {
+            icon.classList.remove('fa-chevron-up');
+            icon.classList.add('fa-chevron-down');
+        }
+    }
+
+    let currentUnit = 'sqft';
+    const unitBtns = document.querySelectorAll('.unit-btn-large');
+    const sizeElements = document.querySelectorAll('.size-info');
+
+    function updateUnits() {
+        sizeElements.forEach(el => {
+            const sqft = parseFloat(el.getAttribute('data-sqft'));
+            const kathaVal = (sqft / 1361).toFixed(2);
+            
+            if (currentUnit === 'sqft') {
+                const sizeValueSpan = el.querySelector('.size-value');
+                const sizeUnitSpan = el.querySelector('.size-unit');
+                if (sizeValueSpan) sizeValueSpan.textContent = parseInt(sqft).toLocaleString();
+                if (sizeUnitSpan) sizeUnitSpan.textContent = 'sq ft';
+                
+                let suffixSpan = el.querySelector('.katha-suffix');
+                if (!suffixSpan) {
+                    suffixSpan = document.createElement('span');
+                    suffixSpan.className = 'katha-suffix';
+                    suffixSpan.style.fontSize = '0.8rem';
+                    el.appendChild(suffixSpan);
+                }
+                if (sqft === 43560) {
+                    suffixSpan.textContent = ` (${kathaVal} Katha / 1 Acre)`;
+                } else if (sqft === 87120) {
+                    suffixSpan.textContent = ` (${kathaVal} Katha / 2 Acre)`;
+                } else {
+                    suffixSpan.textContent = ` (${kathaVal} Katha)`;
+                }
+            } else {
+                const sizeValueSpan = el.querySelector('.size-value');
+                const sizeUnitSpan = el.querySelector('.size-unit');
+                if (sizeValueSpan) sizeValueSpan.textContent = kathaVal;
+                if (sizeUnitSpan) sizeUnitSpan.textContent = 'katha';
+                
+                let suffixSpan = el.querySelector('.katha-suffix');
+                if (!suffixSpan) {
+                    suffixSpan = document.createElement('span');
+                    suffixSpan.className = 'katha-suffix';
+                    suffixSpan.style.fontSize = '0.8rem';
+                    el.appendChild(suffixSpan);
+                }
+                if (sqft === 43560) {
+                    suffixSpan.textContent = ` (${parseInt(sqft).toLocaleString()} sq ft / 1 Acre)`;
+                } else if (sqft === 87120) {
+                    suffixSpan.textContent = ` (${parseInt(sqft).toLocaleString()} sq ft / 2 Acre)`;
+                } else {
+                    suffixSpan.textContent = ` (${parseInt(sqft).toLocaleString()} sq ft)`;
+                }
+            }
+        });
+    }
+
+    unitBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            unitBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentUnit = btn.getAttribute('data-unit');
+            updateUnits();
+        });
+    });
+
+    document.getElementById('searchBtn').addEventListener('click', () => {
+        const area = document.getElementById('areaSelect').value;
+        const type = document.getElementById('typeSelect').value;
+        alert(`Lalit Properties - Searching ${type} in ${area}\nCall us at 9956537260 or 9975447342 for best deals!`);
+    });
+
+    document.querySelectorAll('.btn-book').forEach(btn => {
+        btn.addEventListener('click', () => {
+            alert('Thank you for your interest in Lalit Properties!\nCall us at 9956537260 or 9975447342\nOur property expert will assist you immediately.');
+        });
+    });
+
+    document.querySelectorAll('.category-card').forEach(card => {
+        card.addEventListener('click', () => {
+            alert('Lalit Properties - Call us at 9956537260 / 9975447342 for personalized assistance!');
+        });
+    });
+
+    document.querySelectorAll('.area-card').forEach(area => {
+        area.addEventListener('click', () => {
+            const areaName = area.querySelector('h3').innerText;
+            alert(`Lalit Properties - Properties available in ${areaName}\nCall 9956537260 for details!`);
+        });
+    });
+
+    document.getElementById('agreementBtn')?.addEventListener('click', () => {
+        alert('Lalit Properties - 22+ properties available with Agreement Option.\nDirect owner dealing, no brokerage!\nCall 9956537260 / 9975447342');
+    });
+
+    function isInViewport(el) {
+        const rect = el.getBoundingClientRect();
+        return rect.top <= (window.innerHeight || document.documentElement.clientHeight) && rect.bottom >= 0;
+    }
+    function handleScrollReveal() {
+        document.querySelectorAll('.reveal').forEach(el => {
+            if (isInViewport(el)) el.classList.add('active');
+        });
+    }
+    window.addEventListener('scroll', handleScrollReveal);
+    handleScrollReveal();
+</script>
+</body>
+</html>
